@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shahid & Tasnuba | Wedding Reception</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --lav-1: #E6E6FA;
+      --lav-2: #E5CFFB;
+      --lav-3: #DFC5FE;
+      --lav-deep: #4A2B69;
+      --lav-mid: #6E4794;
+      --gold: #B68B2E;
+      --gold-light: #D9B664;
+      --pink-leaf: #F8BBD0;
+      --pink-leaf-2: #F48FB1;
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --text-main: #352147;
+      --text-muted: #5F4677;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(145deg, var(--lav-1) 0%, var(--lav-2) 48%, var(--lav-3) 100%);
+      overflow-x: hidden;
+    }
+
+    /* Background Floating Petals & Sparkles */
+    #effects-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .leaf {
+      position: absolute;
+      bottom: -40px;
+      background: linear-gradient(135deg, var(--pink-leaf), var(--pink-leaf-2));
+      border-radius: 75% 0 75% 0;
+      opacity: 0.7;
+      box-shadow: 0 2px 8px rgba(244, 143, 177, 0.35);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.8;
+      }
+      50% {
+        transform: translateY(-50vh) translateX(28px) rotate(160deg) scale(1.05);
+      }
+      85% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-115vh) translateX(-22px) rotate(320deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: #FFF9E6;
+      border-radius: 50%;
+      box-shadow: 0 0 8px 2px rgba(217, 182, 100, 0.85);
+      animation: twinkle ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.3); opacity: 0.15; }
+      50% { transform: scale(1.25); opacity: 0.95; }
+    }
+
+    /* Music Toggle Button */
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1.5px solid var(--gold-light);
+      color: var(--lav-deep);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(74, 43, 105, 0.14);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.05);
+      background: #ffffff;
+    }
+
+    /* Screen Management */
+    .screen {
+      position: relative;
+      z-index: 5;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .fade-out {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+
+    /* Welcome Card */
+    .welcome-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(182, 139, 46, 0.55);
+      border-radius: 28px;
+      padding: 46px 26px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(74, 43, 105, 0.18), inset 0 0 0 6px rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .welcome-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 26px 56px rgba(74, 43, 105, 0.24), inset 0 0 0 6px rgba(255, 255, 255, 0.65);
+    }
+
+    .welcome-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .welcome-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.6rem, 8vw, 3.6rem);
+      color: var(--lav-deep);
+      line-height: 1.25;
+      margin: 14px 0;
+      text-shadow: 0 2px 10px rgba(182, 139, 46, 0.18);
+    }
+
+    .welcome-amp {
+      display: block;
+      font-size: 2rem;
+      color: var(--gold);
+      margin: 2px 0;
+    }
+
+    .welcome-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 28px;
+    }
+
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--lav-deep), var(--lav-mid));
+      color: #fff;
+      border: 1.5px solid var(--gold-light);
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(74, 43, 105, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(74, 43, 105, 0.36);
+    }
+
+    .tap-hint {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      opacity: 0.85;
+    }
+
+    /* Main Invitation Card */
+    .invite-container {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid rgba(182, 139, 46, 0.6);
+      border-radius: 30px;
+      padding: 40px 24px 36px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(74, 43, 105, 0.2), inset 0 0 0 6px rgba(255, 255, 255, 0.5);
+      animation: cardReveal 0.85s ease forwards;
+    }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(24px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .verse {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--lav-deep);
+      font-weight: 600;
+    }
+
+    .verse-ref {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.98rem;
+      color: var(--gold);
+      margin-top: 2px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .divider {
+      width: 120px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 20px auto;
+    }
+
+    .event-badge {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .invite-line {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-weight: 400;
+    }
+
+    .person-block {
+      margin: 10px 0;
+    }
+
+    .person-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.15rem, 6.5vw, 2.9rem);
+      color: var(--lav-deep);
+      line-height: 1.2;
+    }
+
+    .person-relation {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 700;
+      margin: 2px 0;
+    }
+
+    .parents {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .and-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin: 10px 0;
+    }
+
+    /* Info Box (Date / Time / Venue) */
+    .info-box {
+      background: rgba(230, 230, 250, 0.52);
+      border: 1px solid rgba(182, 139, 46, 0.35);
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin: 22px 0;
+    }
+
+    .info-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--lav-deep);
+      margin-bottom: 4px;
+    }
+
+    .info-time {
+      font-size: 0.95rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .venue-label {
+      font-family: 'Cormorant Garamond', serif;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .venue-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--lav-deep);
+    }
+
+    .venue-address {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-top: 2px;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 20px 0 24px;
+    }
+
+    .count-item {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(182, 139, 46, 0.38);
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+
+    .count-num {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--lav-deep);
+      line-height: 1;
+    }
+
+    .count-label {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      flex: 1 1 180px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1.5px solid var(--gold-light);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--lav-deep), var(--lav-mid));
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(74, 43, 105, 0.22);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--lav-deep);
+      box-shadow: 0 6px 14px rgba(74, 43, 105, 0.1);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Warm Regards */
+    .regards-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .regards-names {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .blessings {
+      margin-top: 16px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--lav-deep);
+      letter-spacing: 0.04em;
+    }
+
+    .back-link {
+      margin-top: 18px;
+      display: inline-block;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    @media (max-width: 420px) {
+      .invite-container { padding: 30px 18px 28px; }
+      .welcome-card { padding: 36px 20px; }
+      .countdown { gap: 6px; }
+      .count-num { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Baby Pink Leaves & Sparkles -->
+  <div id="effects-layer"></div>
+
+  <!-- Music Toggle -->
+  <button id="musicBtn" class="music-btn" type="button" aria-label="Toggle music">
+    <span id="musicIcon">🎵</span>
+    <span id="musicText">Play Music</span>
+  </button>
+
+  <!-- Screen 1: Welcome Page -->
+  <section id="welcomeScreen" class="screen">
+    <div id="openCard" class="welcome-card" role="button" tabindex="0" aria-label="Open wedding invitation">
+      <div class="welcome-eyebrow">Welcome</div>
+      <div class="divider"></div>
+      <h1 class="welcome-names">
+        Shahid
+        <span class="welcome-amp">&amp;</span>
+        Tasnuba
+      </h1>
+      <p class="welcome-date">Monday, January 11, 2027</p>
+      <button type="button" class="open-btn" id="openBtn">Open Invitation ✨</button>
+      <p class="tap-hint">Tap anywhere on the card to view full details</p>
+    </div>
+  </section>
+
+  <!-- Screen 2: Full Invitation Details -->
+  <main id="detailsScreen" class="screen hidden">
+    <article class="invite-container">
+      <p class="verse">&ldquo; and I created you in pairs &rdquo;</p>
+      <p class="verse-ref">[ Al Qur&rsquo;an 78:8 ]</p>
+
+      <div class="divider"></div>
+
+      <div class="event-badge">The Reception</div>
+      <p class="invite-line">We cordially invite you to celebrate the marriage of</p>
+
+      <div class="person-block">
+        <div class="person-name">Shahid Ahmad Abdullah</div>
+        <div class="person-relation">son of</div>
+        <div class="parents">Md. Sanaullah Shahid &amp; Late Farida Shahid</div>
+      </div>
+
+      <div class="and-text">and</div>
+
+      <div class="person-block">
+        <div class="person-name">Tasnuba Binte Mamun</div>
+        <div class="person-relation">Only daughter of</div>
+        <div class="parents">Mamun Halim &amp; Afrin Islam</div>
+      </div>
+
+      <div class="info-box">
+        <div class="info-heading">Monday, January 11, 2027</div>
+        <div class="info-time">At 7:00 PM</div>
+        <div class="venue-label">Venue</div>
+        <div class="venue-name">Army Golf Club</div>
+        <div class="venue-address">New Airport Road, Kurmitola,<br />Dhaka 1206, Bangladesh</div>
+      </div>
+
+      <div class="countdown" aria-label="Countdown to reception">
+        <div class="count-item"><span id="days" class="count-num">00</span><span class="count-label">Days</span></div>
+        <div class="count-item"><span id="hours" class="count-num">00</span><span class="count-label">Hours</span></div>
+        <div class="count-item"><span id="minutes" class="count-num">00</span><span class="count-label">Mins</span></div>
+        <div class="count-item"><span id="seconds" class="count-num">00</span><span class="count-label">Secs</span></div>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Army+Golf+Club+New+Airport+Road+Kurmitola+Dhaka+1206+Bangladesh" target="_blank" rel="noopener noreferrer">
+          📍 Google Maps
+        </a>
+        <button id="calendarBtn" class="btn btn-secondary" type="button">
+          📅 Add to Calendar
+        </button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="regards-title">Warm regards</div>
+      <div class="regards-names">
+        Md. Sanaullah Shahid, Tanjina Sultana,<br />
+        Fatima Shahid &amp; Shahid Ahmed Ibrahim
+      </div>
+
+      <div class="blessings">Blessings only</div>
+
+      <button id="backBtn" class="back-link" type="button">← Back to Welcome</button>
+    </article>
+  </main>
+
+  <script>
+    // Floating Baby Pink Leaves & Sparkles
+    const effectsLayer = document.getElementById('effects-layer');
+    for (let i = 0; i < 20; i++) {
+      const leaf = document.createElement('div');
+      leaf.className = 'leaf';
+      const size = 14 + Math.random() * 18;
+      leaf.style.width = `${size}px`;
+      leaf.style.height = `${size * 0.65}px`;
+      leaf.style.left = `${Math.random() * 100}%`;
+      leaf.style.animationDuration = `${9 + Math.random() * 10}s`;
+      leaf.style.animationDelay = `${Math.random() * 10}s`;
+      effectsLayer.appendChild(leaf);
+    }
+
+    for (let i = 0; i < 24; i++) {
+      const sp = document.createElement('div');
+      sp.className = 'sparkle';
+      sp.style.left = `${Math.random() * 100}%`;
+      sp.style.top = `${Math.random() * 100}%`;
+      sp.style.animationDuration = `${2.2 + Math.random() * 3}s`;
+      sp.style.animationDelay = `${Math.random() * 4}s`;
+      effectsLayer.appendChild(sp);
+    }
+
+    // Gentle Web Audio API Wedding Chimes
+    let audioCtx = null;
+    let isPlaying = false;
+    let chimeTimer = null;
+    const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 523.25, 392.00];
+    let noteIdx = 0;
+
+    function playChimeNote() {
+      if (!audioCtx || !isPlaying) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(notes[noteIdx % notes.length], now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.055, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.8);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.85);
+      noteIdx++;
+    }
+
+    function toggleMusic(forcePlay = false) {
+      const musicText = document.getElementById('musicText');
+      const musicIcon = document.getElementById('musicIcon');
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      if (isPlaying && !forcePlay) {
+        isPlaying = false;
+        clearInterval(chimeTimer);
+        musicText.textContent = 'Play Music';
+        musicIcon.textContent = '🎵';
+      } else if (!isPlaying) {
+        isPlaying = true;
+        playChimeNote();
+        chimeTimer = setInterval(playChimeNote, 1300);
+        musicText.textContent = 'Pause Music';
+        musicIcon.textContent = '🔊';
+      }
+    }
+
+    document.getElementById('musicBtn').addEventListener('click', () => toggleMusic(false));
+
+    // Page Switch: Welcome -> Full Details
+    const welcomeScreen = document.getElementById('welcomeScreen');
+    const detailsScreen = document.getElementById('detailsScreen');
+
+    function openInvitation() {
+      welcomeScreen.classList.add('fade-out');
+      toggleMusic(true);
+      setTimeout(() => {
+        welcomeScreen.classList.add('hidden');
+        welcomeScreen.classList.remove('fade-out');
+        detailsScreen.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 450);
+    }
+
+    document.getElementById('openCard').addEventListener('click', openInvitation);
+    document.getElementById('openBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openInvitation();
+    });
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+      detailsScreen.classList.add('hidden');
+      welcomeScreen.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Countdown Timer (Bangladesh Time +06:00)
+    const targetDate = new Date('2027-01-11T19:00:00+06:00').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Add to Calendar (.ics Download)
+    document.getElementById('calendarBtn').addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Wedding Reception//Shahid and Tasnuba//EN',
+        'BEGIN:VEVENT',
+        'DTSTART:20270111T130000Z',
+        'DTEND:20270111T170000Z',
+        'SUMMARY:Wedding Reception: Shahid Ahmad Abdullah & Tasnuba Binte Mamun',
+        'DESCRIPTION:We cordially invite you to celebrate the marriage of Shahid Ahmad Abdullah & Tasnuba Binte Mamun. Blessings only.',
+        'LOCATION:Army Golf Club, New Airport Road, Kurmitola, Dhaka 1206 Bangladesh',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Shahid-Tasnuba-Reception.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
