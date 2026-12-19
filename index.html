@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdullah & Tasnuba — The Reception Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --dark-base: #2E2910;
+      --emerald: #2C5745;
+      --champagne: #EBE3A7;
+      --marigold: #EB7D00;
+      --dark-deep: #1e1b09;
+      --emerald-deep: #1b382c;
+      --text-light: #faf7e8;
+      --text-muted: #d8cfa0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--dark-base);
+      color: var(--text-light);
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(44, 87, 69, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(235, 125, 0, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 50% 60%, rgba(44, 87, 69, 0.35) 0%, transparent 55%),
+        radial-gradient(circle at 20% 90%, rgba(235, 125, 0, 0.14) 0%, transparent 45%);
+    }
+
+    body.bn {
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .serif {
+      font-family: 'Cormorant Garamond', 'Hind Siliguri', serif;
+    }
+
+    /* Fullscreen Petals & Gold Sparkles Canvas */
+    #effects-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Subtle rotating mandala watermark in background */
+    .bg-mandala {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 680px;
+      height: 680px;
+      transform: translate(-50%, -50%);
+      opacity: 0.055;
+      pointer-events: none;
+      z-index: 0;
+      animation: slowSpin 75s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Gold Shimmer Text Effect */
+    .gold-shimmer {
+      background: linear-gradient(
+        110deg,
+        var(--champagne) 0%,
+        #fff7cc 25%,
+        var(--marigold) 48%,
+        #fff7cc 72%,
+        var(--champagne) 100%
+      );
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerFlow 5.5s linear infinite;
+    }
+
+    @keyframes shimmerFlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 240% center; }
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px) scale(0.98);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+
+    /* Welcome Envelope Overlay */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, var(--emerald-deep) 0%, var(--dark-base) 55%, #161306 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+                  transform 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+                  visibility 0.9s;
+    }
+
+    #envelope-overlay.opened {
+      opacity: 0;
+      transform: scale(1.08);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      max-width: 540px;
+      width: 100%;
+      background: linear-gradient(155deg, rgba(46, 41, 16, 0.96), rgba(30, 27, 9, 0.98));
+      border: 2px solid var(--champagne);
+      border-radius: 24px;
+      padding: 46px 32px;
+      text-align: center;
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.72),
+        0 0 40px rgba(235, 125, 0, 0.16),
+        inset 0 0 0 7px rgba(44, 87, 69, 0.55);
+      position: relative;
+      overflow: hidden;
+      animation: floatCard 4.5s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .corner-flourish {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      opacity: 0.75;
+      pointer-events: none;
+    }
+    .cf-tl { top: 14px; left: 14px; }
+    .cf-tr { top: 14px; right: 14px; transform: scaleX(-1); }
+    .cf-bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
+    .cf-br { bottom: 14px; right: 14px; transform: scale(-1, -1); }
+
+    .quran-quote {
+      color: var(--champagne);
+      font-style: italic;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+      opacity: 0.95;
+    }
+
+    .quran-ref {
+      color: var(--marigold);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .envelope-subtitle {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .envelope-title {
+      font-size: clamp(2.2rem, 6.5vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .envelope-amp {
+      color: var(--marigold);
+      font-style: italic;
+      margin: 0 8px;
+    }
+
+    .envelope-date {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 30px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--marigold), #c86400);
+      color: #fff;
+      border: 1px solid rgba(235, 227, 167, 0.5);
+      padding: 14px 32px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(235, 125, 0, 0.4);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-22deg);
+      animation: btnShine 3.2s infinite;
+    }
+
+    @keyframes btnShine {
+      0% { left: -100%; }
+      40%, 100% { left: 160%; }
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 36px rgba(235, 125, 0, 0.55);
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(46, 41, 16, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(235, 227, 167, 0.22);
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--champagne);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.25s;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--marigold);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--champagne);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .lang-toggle {
+      background: var(--emerald);
+      color: var(--champagne);
+      border: 1px solid rgba(235, 227, 167, 0.45);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+    }
+
+    .lang-toggle:hover {
+      background: var(--marigold);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Sections */
+    section {
+      padding: 78px 20px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      text-align: center;
+      color: var(--marigold);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      color: var(--champagne);
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .ornate-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 auto 44px;
+      max-width: 240px;
+    }
+
+    .ornate-divider span {
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--marigold), transparent);
+    }
+
+    .ornate-divider i {
+      color: var(--champagne);
+      font-style: normal;
+      font-size: 1.1rem;
+      animation: pulseGlow 2.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); text-shadow: 0 0 12px var(--marigold); }
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 92px 20px 76px;
+    }
+
+    .hero-verse {
+      font-size: clamp(1.15rem, 3vw, 1.45rem);
+      color: var(--champagne);
+      font-style: italic;
+      margin-bottom: 4px;
+    }
+
+    .hero-verse-ref {
+      color: var(--marigold);
+      font-size: 0.88rem;
+      letter-spacing: 0.14em;
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: rgba(44, 87, 69, 0.7);
+      border: 1px solid rgba(235, 227, 167, 0.45);
+      color: var(--champagne);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+      box-shadow: 0 0 24px rgba(44, 87, 69, 0.45);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7.5vw, 5.1rem);
+      line-height: 1.12;
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      max-width: 660px;
+      margin: 0 auto 38px;
+      color: var(--text-muted);
+      font-size: 1.08rem;
+    }
+
+    /* Countdown */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(76px, 126px));
+      justify-content: center;
+      gap: 16px;
+      margin: 0 auto 40px;
+    }
+
+    .countdown-box {
+      background: linear-gradient(155deg, rgba(44, 87, 69, 0.58), rgba(30, 27, 9, 0.85));
+      border: 1px solid rgba(235, 227, 167, 0.4);
+      border-radius: 18px;
+      padding: 20px 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .countdown-box:hover {
+      transform: translateY(-5px);
+      border-color: var(--marigold);
+    }
+
+    .countdown-num {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: var(--champagne);
+      display: block;
+      line-height: 1.1;
+    }
+
+    .countdown-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 6px;
+      display: block;
+    }
+
+    /* Cards with Glow Hover */
+    .card {
+      background: linear-gradient(155deg, rgba(44, 87, 69, 0.38), rgba(30, 27, 9, 0.88));
+      border: 1px solid rgba(235, 227, 167, 0.3);
+      border-radius: 22px;
+      padding: 34px 26px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(235, 125, 0, 0.75);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48), 0 0 26px rgba(235, 125, 0, 0.18);
+    }
+
+    /* Couple Cards */
+    .couple-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px;
+    }
+
+    .couple-card {
+      text-align: center;
+    }
+
+    .monogram-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(235, 125, 0, 0.25), rgba(44, 87, 69, 0.75));
+      border: 1.5px solid var(--champagne);
+      font-size: 1.9rem;
+      color: var(--champagne);
+      box-shadow: 0 0 22px rgba(235, 227, 167, 0.18);
+    }
+
+    .role-pill {
+      display: inline-block;
+      background: rgba(235, 125, 0, 0.18);
+      color: var(--marigold);
+      border: 1px solid rgba(235, 125, 0, 0.5);
+      padding: 4px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .couple-name {
+      font-size: 2.15rem;
+      color: var(--champagne);
+      margin-bottom: 12px;
+    }
+
+    .parents-info {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .parents-info strong {
+      color: var(--text-light);
+    }
+
+    /* Reception Details Highlight Card */
+    .event-highlight {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .event-highlight::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--marigold), var(--champagne), var(--emerald));
+    }
+
+    .event-details-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 26px 0 30px;
+    }
+
+    .detail-pill {
+      background: rgba(24, 21, 7, 0.65);
+      border: 1px solid rgba(235, 227, 167, 0.25);
+      border-radius: 16px;
+      padding: 20px 16px;
+    }
+
+    .detail-pill .icon {
+      font-size: 1.65rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .detail-pill .label {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--marigold);
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .detail-pill .value {
+      font-size: 1.05rem;
+      color: var(--champagne);
+      font-weight: 600;
+    }
+
+    .detail-pill .subvalue {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Warm Regards & Blessings Box */
+    .regards-box {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(44, 87, 69, 0.5), rgba(30, 27, 9, 0.92));
+      border: 1.5px solid rgba(235, 227, 167, 0.38);
+      border-radius: 24px;
+      padding: 40px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .regards-names {
+      font-size: clamp(1.35rem, 3.2vw, 1.8rem);
+      color: var(--champagne);
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
+
+    .blessings-pill {
+      display: inline-block;
+      padding: 8px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--marigold);
+      background: rgba(235, 125, 0, 0.16);
+      color: var(--champagne);
+      font-style: italic;
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* RSVP Form */
+    .rsvp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--champagne);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(235, 227, 167, 0.32);
+      background: rgba(24, 21, 7, 0.8);
+      color: var(--text-light);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--marigold);
+      box-shadow: 0 0 0 3px rgba(235, 125, 0, 0.22);
+    }
+
+    .form-group textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .wishes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 390px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .wish-item {
+      background: rgba(24, 21, 7, 0.7);
+      border: 1px solid rgba(235, 227, 167, 0.22);
+      border-radius: 14px;
+      padding: 14px 16px;
+      animation: fadeSlideIn 0.45s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .wish-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .wish-name {
+      color: var(--champagne);
+      font-weight: 600;
+    }
+
+    .wish-badge {
+      font-size: 0.75rem;
+      background: rgba(44, 87, 69, 0.85);
+      color: var(--champagne);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .wish-text {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Floating Music Player Bar */
+    .music-widget {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(30, 27, 9, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--champagne);
+      border-radius: 999px;
+      padding: 8px 14px 8px 10px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .music-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--marigold), #c76300);
+      color: #fff;
+      border: none;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .music-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .music-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--champagne);
+    }
+
+    .track-switch {
+      background: none;
+      border: none;
+      color: var(--marigold);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      margin-top: 2px;
+      text-decoration: underline;
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 16px;
+      margin-left: 4px;
+    }
+
+    .eq-bars span {
+      width: 3px;
+      height: 4px;
+      background: var(--champagne);
+      border-radius: 2px;
+      transition: height 0.2s;
+    }
+
+    .music-widget.playing .eq-bars span:nth-child(1) { animation: eqBounce 0.6s ease-in-out infinite alternate; }
+    .music-widget.playing .eq-bars span:nth-child(2) { animation: eqBounce 0.45s ease-in-out 0.15s infinite alternate; }
+    .music-widget.playing .eq-bars span:nth-child(3) { animation: eqBounce 0.7s ease-in-out 0.3s infinite alternate; }
+
+    @keyframes eqBounce {
+      from { height: 4px; }
+      to { height: 16px; }
+    }
+
+    footer {
+      text-align: center;
+      padding: 44px 20px 88px;
+      border-top: 1px solid rgba(235, 227, 167, 0.2);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    footer .serif {
+      font-size: 1.7rem;
+      color: var(--champagne);
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .countdown-grid {
+        grid-template-columns: repeat(2, minmax(110px, 145px));
+      }
+      .music-widget {
+        bottom: 14px;
+        right: 14px;
+        padding: 6px 12px 6px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Marigold Petals & Gold Sparkles Canvas -->
+  <canvas id="effects-canvas"></canvas>
+
+  <!-- Rotating Royal Mandala Watermark -->
+  <svg class="bg-mandala" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="92" stroke="#EBE3A7" stroke-width="0.8" stroke-dasharray="4 4"/>
+    <circle cx="100" cy="100" r="72" stroke="#EB7D00" stroke-width="0.7"/>
+    <circle cx="100" cy="100" r="46" stroke="#EBE3A7" stroke-width="0.8"/>
+    <g stroke="#EBE3A7" stroke-width="0.7">
+      <polygon points="100,10 118,82 190,100 118,118 100,190 82,118 10,100 82,82"/>
+      <polygon points="100,10 118,82 190,100 118,118 100,190 82,118 10,100 82,82" transform="rotate(45 100 100)"/>
+    </g>
+  </svg>
+
+  <!-- Interactive Welcome Envelope -->
+  <div id="envelope-overlay">
+    <div class="envelope-card">
+      <svg class="corner-flourish cf-tl" viewBox="0 0 60 60" fill="none"><path d="M4 56V16C4 9.4 9.4 4 16 4H56" stroke="#EBE3A7" stroke-width="2"/><path d="M12 46V20C12 15.6 15.6 12 20 12H46" stroke="#EB7D00" stroke-width="1.3"/></svg>
+      <svg class="corner-flourish cf-tr" viewBox="0 0 60 60" fill="none"><path d="M4 56V16C4 9.4 9.4 4 16 4H56" stroke="#EBE3A7" stroke-width="2"/><path d="M12 46V20C12 15.6 15.6 12 20 12H46" stroke="#EB7D00" stroke-width="1.3"/></svg>
+      <svg class="corner-flourish cf-bl" viewBox="0 0 60 60" fill="none"><path d="M4 56V16C4 9.4 9.4 4 16 4H56" stroke="#EBE3A7" stroke-width="2"/><path d="M12 46V20C12 15.6 15.6 12 20 12H46" stroke="#EB7D00" stroke-width="1.3"/></svg>
+      <svg class="corner-flourish cf-br" viewBox="0 0 60 60" fill="none"><path d="M4 56V16C4 9.4 9.4 4 16 4H56" stroke="#EBE3A7" stroke-width="2"/><path d="M12 46V20C12 15.6 15.6 12 20 12H46" stroke="#EB7D00" stroke-width="1.3"/></svg>
+
+      <div class="serif quran-quote" data-en="&ldquo;and I created you in pairs&rdquo;" data-bn="&ldquo;আর আমি তোমাদেরকে জোড়ায় জোড়ায় সৃষ্টি করেছি&rdquo;">&ldquo;and I created you in pairs&rdquo;</div>
+      <div class="quran-ref" data-en="[Al Qur'an 78:8]" data-bn="[আল কুরআন ৭৮:৮]">[Al Qur'an 78:8]</div>
+
+      <div class="envelope-subtitle" data-en="The Reception Invitation" data-bn="শুভ বৌভাত ও রিসেপশনের আমন্ত্রণ">The Reception Invitation</div>
+      <div class="serif envelope-title">
+        <span class="gold-shimmer" data-en="Abdullah" data-bn="আব্দুল্লাহ">Abdullah</span>
+        <span class="envelope-amp">&amp;</span>
+        <span class="gold-shimmer" data-en="Tasnuba" data-bn="তাসনুবা">Tasnuba</span>
+      </div>
+      <p class="envelope-date" data-en="Monday, January 11, 2027 • 7:00 PM • Army Golf Club, Dhaka" data-bn="সোমবার, ১১ জানুয়ারি ২০২৭ • সন্ধ্যা ৭:০০ টা • আর্মি গলফ ক্লাব, ঢাকা">
+        Monday, January 11, 2027 • 7:00 PM • Army Golf Club, Dhaka
+      </p>
+      <button class="btn-primary" id="open-invite-btn" data-en="✉ Open Invitation & Play Music" data-bn="✉ আমন্ত্রণপত্র খুলুন ও মিউজিক শুনুন">
+        ✉ Open Invitation &amp; Play Music
+      </button>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand serif">Abdullah &amp; Tasnuba</a>
+      <nav class="nav-links">
+        <a href="#couple" data-en="Couple" data-bn="বর ও কনে">Couple</a>
+        <a href="#reception" data-en="Reception & Venue" data-bn="অনুষ্ঠান ও ভেন্যু">Reception &amp; Venue</a>
+        <a href="#regards" data-en="Warm Regards" data-bn="শুভেচ্ছান্তে">Warm Regards</a>
+        <a href="#rsvp" data-en="Blessings" data-bn="শুভেচ্ছা বার্তা">Blessings</a>
+      </nav>
+      <button class="lang-toggle" id="lang-btn">বাংলা</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="serif hero-verse reveal" data-en="&ldquo;and I created you in pairs&rdquo;" data-bn="&ldquo;আর আমি তোমাদেরকে জোড়ায় জোড়ায় সৃষ্টি করেছি&rdquo;">
+        &ldquo;and I created you in pairs&rdquo;
+      </div>
+      <div class="hero-verse-ref reveal" data-en="[Al Qur'an 78:8]" data-bn="[আল কুরআন ৭৮:৮]">[Al Qur'an 78:8]</div>
+
+      <div class="hero-badge reveal reveal-delay-1" data-en="✦ The Reception • January 11, 2027 ✦" data-bn="✦ শুভ রিসেপশন • ১১ জানুয়ারি ২০২৭ ✦">
+        ✦ The Reception • January 11, 2027 ✦
+      </div>
+
+      <h1 class="serif reveal reveal-delay-1">
+        <span class="gold-shimmer" data-en="Abdullah" data-bn="আব্দুল্লাহ">Abdullah</span>
+        <span class="envelope-amp">&amp;</span>
+        <span class="gold-shimmer" data-en="Tasnuba" data-bn="তাসনুবা">Tasnuba</span>
+      </h1>
+
+      <p class="hero-subtitle reveal reveal-delay-2" data-en="We cordially invite you to celebrate the marriage of Shahid Ahmad Abdullah & Tasnuba Binte Mamun." data-bn="শহীদ আহমদ আব্দুল্লাহ এবং তাসনুবা বিনতে মামুন-এর শুভ বিবাহোত্তর সংবর্ধনা অনুষ্ঠানে আপনাকে সাদর আমন্ত্রণ।">
+        We cordially invite you to celebrate the marriage of Shahid Ahmad Abdullah &amp; Tasnuba Binte Mamun.
+      </p>
+
+      <div class="countdown-grid reveal reveal-delay-2" id="countdown">
+        <div class="countdown-box">
+          <span class="countdown-num" id="cd-days">00</span>
+          <span class="countdown-label" data-en="Days" data-bn="দিন">Days</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="cd-hours">00</span>
+          <span class="countdown-label" data-en="Hours" data-bn="ঘণ্টা">Hours</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="cd-mins">00</span>
+          <span class="countdown-label" data-en="Minutes" data-bn="মিনিট">Minutes</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="cd-secs">00</span>
+          <span class="countdown-label" data-en="Seconds" data-bn="সেকেন্ড">Seconds</span>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-3">
+        <a href="#reception" class="btn-primary" data-en="View Reception Details" data-bn="অনুষ্ঠানের বিবরণ দেখুন">View Reception Details</a>
+      </div>
+    </section>
+
+    <!-- Couple & Family Section -->
+    <section id="couple">
+      <div class="section-tag reveal" data-en="The Bride & Groom" data-bn="বর ও কনে পরিচিতি">The Bride &amp; Groom</div>
+      <h2 class="section-title serif reveal" data-en="Celebrating the Marriage Of" data-bn="দুটি হৃদয়ের মেলবন্ধন">Celebrating the Marriage Of</h2>
+      <div class="ornate-divider reveal"><span></span><i>✦</i><span></span></div>
+
+      <div class="couple-grid">
+        <div class="card couple-card reveal reveal-delay-1">
+          <div class="monogram-circle serif">A</div>
+          <span class="role-pill" data-en="The Groom" data-bn="বর">The Groom</span>
+          <h3 class="serif couple-name" data-en="Shahid Ahmad Abdullah" data-bn="শহীদ আহমদ আব্দুল্লাহ">Shahid Ahmad Abdullah</h3>
+          <p class="parents-info">
+            <span data-en="Son of" data-bn="পুত্র:">Son of</span><br />
+            <strong data-en="Md. Sanaullah Shahid" data-bn="মোঃ সানাউল্লাহ শহীদ">Md. Sanaullah Shahid</strong><br />
+            <span data-en="&" data-bn="এবং">&amp;</span><br />
+            <strong data-en="Late Farida Shahid" data-bn="মরহুমা ফরিদা শহীদ">Late Farida Shahid</strong>
+          </p>
+        </div>
+
+        <div class="card couple-card reveal reveal-delay-2">
+          <div class="monogram-circle serif">T</div>
+          <span class="role-pill" data-en="The Bride" data-bn="কনে">The Bride</span>
+          <h3 class="serif couple-name" data-en="Tasnuba Binte Mamun" data-bn="তাসনুবা বিনতে মামুন">Tasnuba Binte Mamun</h3>
+          <p class="parents-info">
+            <span data-en="Only daughter of" data-bn="একমাত্র কন্যা:">Only daughter of</span><br />
+            <strong data-en="Mamun Halim" data-bn="মামুন হালিম">Mamun Halim</strong><br />
+            <span data-en="&" data-bn="এবং">&amp;</span><br />
+            <strong data-en="Afrin Islam" data-bn="আফরিন ইসলাম">Afrin Islam</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reception & Venue Section -->
+    <section id="reception">
+      <div class="section-tag reveal" data-en="When & Where" data-bn="সময় ও স্থান">When &amp; Where</div>
+      <h2 class="section-title serif reveal" data-en="The Reception" data-bn="বৌভাত ও রিসেপশন">The Reception</h2>
+      <div class="ornate-divider reveal"><span></span><i>✦</i><span></span></div>
+
+      <div class="card event-highlight reveal">
+        <div class="event-details-row">
+          <div class="detail-pill">
+            <span class="icon">📅</span>
+            <span class="label" data-en="Date" data-bn="তারিখ">Date</span>
+            <div class="value" data-en="Monday, January 11, 2027" data-bn="সোমবার, ১১ জানুয়ারি ২০২৭">Monday, January 11, 2027</div>
+          </div>
+
+          <div class="detail-pill">
+            <span class="icon">🕖</span>
+            <span class="label" data-en="Time" data-bn="সময়">Time</span>
+            <div class="value" data-en="At 7:00 PM" data-bn="সন্ধ্যা ৭:০০ টা">At 7:00 PM</div>
+          </div>
+
+          <div class="detail-pill">
+            <span class="icon">📍</span>
+            <span class="label" data-en="Venue" data-bn="স্থান">Venue</span>
+            <div class="value" data-en="Army Golf Club" data-bn="আর্মি গলফ ক্লাব">Army Golf Club</div>
+            <div class="subvalue" data-en="New Airport Road, Kurmitola, Dhaka 1206, Bangladesh" data-bn="নিউ এয়ারপোর্ট রোড, কুর্মিটোলা, ঢাকা ১২০৬, বাংলাদেশ">
+              New Airport Road, Kurmitola, Dhaka 1206, Bangladesh
+            </div>
+          </div>
+        </div>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Army+Golf+Club+New+Airport+Road+Kurmitola+Dhaka+1206+Bangladesh" target="_blank" rel="noopener noreferrer" class="btn-primary" data-en="📍 Open Venue in Google Maps" data-bn="📍 গুগল ম্যাপে ভেন্যু দেখুন">
+          📍 Open Venue in Google Maps
+        </a>
+      </div>
+    </section>
+
+    <!-- Warm Regards Section -->
+    <section id="regards">
+      <div class="section-tag reveal" data-en="With Love From Family" data-bn="পরিবারের পক্ষ থেকে">With Love From Family</div>
+      <h2 class="section-title serif reveal" data-en="Warm Regards" data-bn="শুভেচ্ছান্তে">Warm Regards</h2>
+      <div class="ornate-divider reveal"><span></span><i>✦</i><span></span></div>
+
+      <div class="regards-box reveal">
+        <p class="serif regards-names" data-en="Md. Sanaullah Shahid, Tanjina Sultana, Fatima Shahid & Shahid Ahmed Ibrahim" data-bn="মোঃ সানাউল্লাহ শহীদ, তানজিনা সুলতানা, ফাতেমা শহীদ এবং শহীদ আহমেদ ইব্রাহিম">
+          Md. Sanaullah Shahid, Tanjina Sultana, Fatima Shahid &amp; Shahid Ahmed Ibrahim
+        </p>
+        <div class="blessings-pill serif" data-en="✦ Blessings Only ✦" data-bn="✦ আপনার উপস্থিতি ও দোয়াই কাম্য ✦">
+          ✦ Blessings Only ✦
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP & Guestbook -->
+    <section id="rsvp">
+      <div class="section-tag reveal" data-en="Send Your Dua & Wishes" data-bn="দোয়া ও শুভেচ্ছা জানান">Send Your Dua &amp; Wishes</div>
+      <h2 class="section-title serif reveal" data-en="RSVP & Blessings" data-bn="উপস্থিতি ও শুভেচ্ছা বার্তা">RSVP &amp; Blessings</h2>
+      <div class="ornate-divider reveal"><span></span><i>✦</i><span></span></div>
+
+      <div class="rsvp-grid">
+        <div class="card reveal reveal-delay-1">
+          <form id="rsvp-form">
+            <div class="form-group">
+              <label for="guest-name" data-en="Your Name" data-bn="আপনার নাম">Your Name</label>
+              <input type="text" id="guest-name" required placeholder="Enter your name" />
+            </div>
+            <div class="form-group">
+              <label for="guest-status" data-en="Attendance" data-bn="উপস্থিতি">Attendance</label>
+              <select id="guest-status">
+                <option value="Attending Reception">Joyfully Attending</option>
+                <option value="Sending Blessings">Sending Blessings from Afar</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="guest-wish" data-en="Blessings / Message" data-bn="শুভেচ্ছা বার্তা">Blessings / Message</label>
+              <textarea id="guest-wish" required placeholder="Write your blessings for Abdullah & Tasnuba..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%;" data-en="✨ Send Blessings" data-bn="✨ শুভেচ্ছা পাঠান">✨ Send Blessings</button>
+          </form>
+        </div>
+
+        <div class="card reveal reveal-delay-2">
+          <h3 class="serif" style="color: var(--champagne); font-size: 1.55rem; margin-bottom: 16px;" data-en="Guestbook Blessings" data-bn="অতিথিদের শুভেচ্ছা">Guestbook Blessings</h3>
+          <div class="wishes-list" id="wishes-list">
+            <div class="wish-item">
+              <div class="wish-header">
+                <span class="wish-name">Family &amp; Well-Wishers</span>
+                <span class="wish-badge">Attending Reception</span>
+              </div>
+              <p class="wish-text">May Allah bless Abdullah &amp; Tasnuba with a lifetime of love, harmony, and barakah!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="serif gold-shimmer">Abdullah &amp; Tasnuba</div>
+    <p data-en="Monday, January 11, 2027 • Army Golf Club, Kurmitola, Dhaka • Blessings Only" data-bn="সোমবার, ১১ জানুয়ারি ২০২৭ • আর্মি গলফ ক্লাব, কুর্মিটোলা, ঢাকা • আপনার দোয়াই কাম্য">
+      Monday, January 11, 2027 • Army Golf Club, Kurmitola, Dhaka • Blessings Only
+    </p>
+  </footer>
+
+  <!-- Floating Indian Music Player Widget -->
+  <div class="music-widget" id="music-widget">
+    <button class="music-btn" id="audio-toggle" title="Play / Pause Music" aria-label="Play or Pause">▶</button>
+    <div class="music-info">
+      <span class="music-title" id="track-label">Bansuri &amp; Sitar</span>
+      <button class="track-switch" id="track-switch-btn">Switch Tune ↻</button>
+    </div>
+    <div class="eq-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. FLOATING MARIGOLD PETALS & GOLD SPARKLES CANVAS EFFECT
+    // =========================================================
+    const canvas = document.getElementById('effects-canvas');
+    const ctx = canvas.getContext('2d');
+    let W = window.innerWidth;
+    let H = window.innerHeight;
+    canvas.width = W;
+    canvas.height = H;
+
+    window.addEventListener('resize', () => {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W;
+      canvas.height = H;
+    });
+
+    const petals = [];
+    const sparkles = [];
+    const bursts = [];
+    const petalColors = ['#EB7D00', '#f59e0b', '#EBE3A7', '#d97706'];
+
+    for (let i = 0; i < 28; i++) {
+      petals.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        size: 5 + Math.random() * 8,
+        speedY: 0.45 + Math.random() * 0.85,
+        speedX: (Math.random() - 0.5) * 0.6,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.025,
+        sway: Math.random() * Math.PI * 2,
+        color: petalColors[Math.floor(Math.random() * petalColors.length)],
+        opacity: 0.35 + Math.random() * 0.45
+      });
+    }
+
+    for (let i = 0; i < 42; i++) {
+      sparkles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 1 + Math.random() * 2.2,
+        speedY: -0.15 - Math.random() * 0.35,
+        phase: Math.random() * Math.PI * 2,
+        phaseSpeed: 0.02 + Math.random() * 0.03
+      });
+    }
+
+    function triggerCelebrationBurst(cx, cy, count = 34) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2 + Math.random() * 6;
+        bursts.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          size: 3 + Math.random() * 5,
+          life: 1,
+          decay: 0.015 + Math.random() * 0.015,
+          color: petalColors[Math.floor(Math.random() * petalColors.length)]
+        });
+      }
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, W, H);
+
+      for (const s of sparkles) {
+        s.y += s.speedY;
+        s.phase += s.phaseSpeed;
+        if (s.y < -10) {
+          s.y = H + 10;
+          s.x = Math.random() * W;
+        }
+        const alpha = 0.25 + 0.65 * Math.abs(Math.sin(s.phase));
+        ctx.save();
+        ctx.fillStyle = `rgba(235, 227, 167, ${alpha})`;
+        ctx.shadowColor = '#EBE3A7';
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      for (const p of petals) {
+        p.y += p.speedY;
+        p.sway += 0.018;
+        p.x += p.speedX + Math.sin(p.sway) * 0.45;
+        p.angle += p.spin;
+        if (p.y > H + 20) {
+          p.y = -20;
+          p.x = Math.random() * W;
+        }
+        if (p.x > W + 20) p.x = -20;
+        if (p.x < -20) p.x = W + 20;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.globalAlpha = p.opacity;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vy += 0.08;
+        b.life -= b.decay;
+        if (b.life <= 0) {
+          bursts.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = b.life;
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+    animateCanvas();
+
+    // =========================================================
+    // 2. SCROLL REVEAL ANIMATION
+    // =========================================================
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(el => observer.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
+
+    // =========================================================
+    // 3. BILINGUAL TOGGLE (EN / BN)
+    // =========================================================
+    let currentLang = 'en';
+    const langBtn = document.getElementById('lang-btn');
+    langBtn.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'bn' : 'en';
+      document.body.classList.toggle('bn', currentLang === 'bn');
+      langBtn.textContent = currentLang === 'en' ? 'বাংলা' : 'English';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute('data-' + currentLang);
+      });
+    });
+
+    // =========================================================
+    // 4. LIVE COUNTDOWN (MONDAY, JAN 11, 2027, 7:00 PM BD TIME)
+    // =========================================================
+    const targetDate = new Date('2027-01-11T19:00:00+06:00').getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, targetDate - Date.now());
+      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // =========================================================
+    // 5. INDIAN TRADITIONAL MUSIC ENGINE (WEB AUDIO)
+    //    Track 0: Warm Bansuri & Sitar (Raag Bhupali)
+    //    Track 1: Festive Santoor & Soft Tabla
+    // =========================================================
+    let audioCtx = null;
+    let masterGain = null;
+    let delayNode = null;
+    let isPlaying = false;
+    let currentTrack = 0;
+    let stepTimer = null;
+    let droneNodes = [];
+    let step = 0;
+
+    const trackNames = ['Bansuri & Sitar', 'Santoor & Tabla'];
+
+    const BHUPALI_FLUTE = [
+      { f: 523.25, d: 1.4 }, { f: 587.33, d: 0.7 }, { f: 659.25, d: 1.4 }, { f: 783.99, d: 1.4 },
+      { f: 880.00, d: 0.9 }, { f: 783.99, d: 1.2 }, { f: 659.25, d: 0.8 }, { f: 587.33, d: 1.2 },
+      { f: 659.25, d: 0.9 }, { f: 783.99, d: 1.1 }, { f: 1046.50, d: 1.6 }, { f: 880.00, d: 0.8 },
+      { f: 783.99, d: 1.0 }, { f: 659.25, d: 1.0 }, { f: 587.33, d: 0.8 }, { f: 523.25, d: 1.8 }
+    ];
+
+    const SANTOOR_NOTES = [
+      523.25, 659.25, 783.99, 1046.50,
+      880.00, 783.99, 659.25, 587.33,
+      523.25, 587.33, 659.25, 783.99,
+      880.00, 1046.50, 783.99, 659.25
+    ];
+
+    function initAudioGraph() {
+      if (audioCtx) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContextClass();
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.75;
+
+      delayNode = audioCtx.createDelay(1.0);
+      delayNode.delayTime.value = 0.32;
+      const fbGain = audioCtx.createGain();
+      fbGain.gain.value = 0.28;
+      const lp = audioCtx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 1800;
+
+      delayNode.connect(lp);
+      lp.connect(fbGain);
+      fbGain.connect(delayNode);
+      lp.connect(masterGain);
+      masterGain.connect(audioCtx.destination);
+    }
+
+    function startTanpuraDrone() {
+      stopDrone();
+      [130.81, 196.00].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        filter.type = 'lowpass';
+        filter.frequency.value = 420;
+        gain.gain.value = idx === 0 ? 0.045 : 0.028;
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+        osc.start();
+        droneNodes.push(osc);
+      });
+    }
+
+    function stopDrone() {
+      droneNodes.forEach(o => { try { o.stop(); } catch (e) {} });
+      droneNodes = [];
+    }
+
+    function playBansuri(freq, dur) {
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      lfo.frequency.value = 5.0;
+      lfoGain.gain.value = 2.8;
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1600, now);
+
+      const g2 = audioCtx.createGain();
+      g2.gain.value = 0.08;
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.11, now + 0.22);
+      gain.gain.exponentialRampToValueAtTime(0.065, now + dur * 0.7);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+      osc.connect(filter);
+      osc2.connect(g2);
+      g2.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+      gain.connect(delayNode);
+
+      osc.start(now);
+      osc2.start(now);
+      lfo.start(now);
+      osc.stop(now + dur + 0.05);
+      osc2.stop(now + dur + 0.05);
+      lfo.stop(now + dur + 0.05);
+    }
+
+    function playPluck(freq, volume = 0.09) {
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(2600, now);
+      filter.frequency.exponentialRampToValueAtTime(500, now + 0.9);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+      gain.connect(delayNode);
+
+      osc.start(now);
+      osc.stop(now + 1.2);
+    }
+
+    function playTabla(isAccent) {
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      if (isAccent) {
+        osc.frequency.setValueAtTime(145, now);
+        osc.frequency.exponentialRampToValueAtTime(72, now + 0.16);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      } else {
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(220, now + 0.07);
+        gain.gain.setValueAtTime(0.045, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      }
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    }
+
+    function scheduleNextStep() {
+      if (!isPlaying) return;
+
+      if (currentTrack === 0) {
+        const note = BHUPALI_FLUTE[step % BHUPALI_FLUTE.length];
+        playBansuri(note.f, note.d);
+        if (step % 2 === 0) {
+          setTimeout(() => {
+            if (isPlaying && currentTrack === 0) playPluck(note.f * 0.5, 0.055);
+          }, 260);
+        }
+        step++;
+        stepTimer = setTimeout(scheduleNextStep, note.d * 780);
+      } else {
+        const f = SANTOOR_NOTES[step % SANTOOR_NOTES.length];
+        playPluck(f, 0.095);
+        if (step % 4 === 0) playTabla(true);
+        else if (step % 2 === 0) playTabla(false);
+        if (step % 8 === 0) playBansuri(f * 0.5, 1.3);
+        step++;
+        stepTimer = setTimeout(scheduleNextStep, 390);
+      }
+    }
+
+    function startMusic() {
+      initAudioGraph();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (isPlaying) return;
+      isPlaying = true;
+      startTanpuraDrone();
+      document.getElementById('audio-toggle').textContent = '⏸';
+      document.getElementById('music-widget').classList.add('playing');
+      scheduleNextStep();
+    }
+
+    function stopMusic() {
+      isPlaying = false;
+      clearTimeout(stepTimer);
+      stopDrone();
+      document.getElementById('audio-toggle').textContent = '▶';
+      document.getElementById('music-widget').classList.remove('playing');
+    }
+
+    document.getElementById('open-invite-btn').addEventListener('click', () => {
+      document.getElementById('envelope-overlay').classList.add('opened');
+      triggerCelebrationBurst(W / 2, H / 2, 48);
+      startMusic();
+    });
+
+    document.getElementById('audio-toggle').addEventListener('click', () => {
+      if (isPlaying) stopMusic();
+      else startMusic();
+    });
+
+    document.getElementById('track-switch-btn').addEventListener('click', () => {
+      currentTrack = (currentTrack + 1) % trackNames.length;
+      document.getElementById('track-label').textContent = trackNames[currentTrack];
+      step = 0;
+      if (isPlaying) {
+        clearTimeout(stepTimer);
+        scheduleNextStep();
+      } else {
+        startMusic();
+      }
+    });
+
+    // =========================================================
+    // 6. RSVP & INSTANT GUESTBOOK WITH SPARKLE BURST
+    // =========================================================
+    document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const statusVal = document.getElementById('guest-status').value;
+      const wish = document.getElementById('guest-wish').value.trim();
+      if (!name || !wish) return;
+
+      const list = document.getElementById('wishes-list');
+      const item = document.createElement('div');
+      item.className = 'wish-item';
+      item.innerHTML = `
+        <div class="wish-header">
+          <span class="wish-name"></span>
+          <span class="wish-badge"></span>
+        </div>
+        <p class="wish-text"></p>
+      `;
+      item.querySelector('.wish-name').textContent = name;
+      item.querySelector('.wish-badge').textContent = statusVal;
+      item.querySelector('.wish-text').textContent = wish;
+      list.prepend(item);
+
+      const rect = e.target.getBoundingClientRect();
+      triggerCelebrationBurst(rect.left + rect.width / 2, rect.top + 80, 32);
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
